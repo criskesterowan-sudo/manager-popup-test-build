@@ -3,8 +3,10 @@ ODU Matchday Live manager-popup test build and source
 
 ## Download
 
-Download [`manager-popup-runtime-fix.zip`](manager-popup-runtime-fix.zip) for the updated 64-bit renderer and installation notes. This test build does not depend on the separate MinGW thread runtime DLL.
+Download [`manager-popup-source-rebuild.zip`](manager-popup-source-rebuild.zip) for a 64-bit renderer rebuilt from the C++ source supplied in chat, plus its required MinGW thread runtime and the source.
 
-Close the game and Sider and back up the current `goalrush_dx.dll`, then copy the DLL from the ZIP into Sider's `content/goalrush` folder. Keep the existing Lua scripts, configuration, artwork, and other DLLs unchanged.
+This is an unsigned test build, not tested in-game or cleared by Microsoft Defender. If a browser or antivirus blocks the download or DLL, leave it blocked and use your original backed-up DLL; do not allow, restore, or run the flagged file.
 
-This is an in-game test build; Windows loading and in-game behavior have not been verified. The older `manager-popup-test-build.zip` remains available with the renderer source and the original test DLL.
+If your security software permits testing, close the game and Sider, back up `goalrush_dx.dll`, then copy both DLLs from the ZIP into Sider's `content/goalrush` folder. Keep the existing Lua scripts, configuration, and artwork unchanged.
+
+The earlier test ZIPs remain available for reference.
