@@ -1,5 +1,11 @@
-# manager-popup-test-build
+# ODU Matchday Live manager-card artwork
 
-The unsigned test DLL packages previously published here have been withdrawn after antivirus warnings. Do not download, restore, allow, or run those test builds. Continue using the original `goalrush_dx.dll` you backed up.
+## Artwork-only update
 
-The warnings have not been independently analyzed or cleared by Microsoft, and the renderer has not been verified in-game. No replacement binary is currently available.
+Download [`manager-card-artwork-only.zip`](manager-card-artwork-only.zip). It contains 76 lightly sharpened club cards with subtle club-colour edge accents for La Liga, Serie A, Bundesliga, and Ligue 1. It contains no DLLs or executable files.
+
+Close the game and Sider, back up `content/goalrush/halftime/league_cards`, then extract the ZIP into `content/goalrush`, merging the `halftime` folder. Home remains on the left and away on the right. The existing Premier League pair artwork is unchanged.
+
+The original DLL, Lua scripts, tables, configuration, and saves are untouched. The update can be undone by restoring the backup.
+
+Unsigned test DLL packages previously published here were withdrawn after antivirus warnings and are no longer available.
