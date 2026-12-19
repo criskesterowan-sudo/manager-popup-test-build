@@ -5,4 +5,7 @@ full-time. The module chooses from eight result categories, with two cards
 per category. Cards use neutral, unbranded fan clothing and the original
 navy-and-cyan design; each has a different photo and engagement figures.
 
+The update contains only the Lua module, PNG cards, and installation
+instructions. Keep the renderer DLL from your existing working installation.
+
 See [`INSTALL.txt`](INSTALL.txt) for installation and result-selection details.
