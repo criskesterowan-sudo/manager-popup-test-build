@@ -1,0 +1,24 @@
+ODU FanPulse - score-matched halftime and full-time cards
+
+This package contains 16 cards: two unique crowd photos for each of four
+halftime situations and four full-time results. Each card has its own
+comment, repost, and like figures. Clothing in the photos is neutral and
+unbranded; the navy-and-cyan card design is not tied to a club or league.
+
+Install:
+1. Back up your current ODU_FanPulse.lua and content\odu_fanpulse folder.
+2. Copy modules\ODU_FanPulse.lua to your Sider modules folder.
+3. Copy the contents of content\odu_fanpulse into your Sider
+   content\odu_fanpulse folder.
+
+The renderer DLL in this package is copied unchanged from the supplied
+FanPulse archive. The module displays cards only at halftime and full-time:
+
+Halftime: home lead, away lead, level score, or a lead of three or more.
+Full-time: home win, away win, draw, or a win by three or more goals.
+Penalty shootouts use the penalty winner and do not treat the shootout
+score as a large goal margin.
+
+Goal and late-goal cards are not triggered. A random card is selected
+within the matching situation; the same card will not repeat consecutively
+within that situation when alternatives are available.

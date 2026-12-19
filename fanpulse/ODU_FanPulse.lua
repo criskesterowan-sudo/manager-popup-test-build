@@ -1,4 +1,4 @@
-local m = {version = "0.3-breaks"}
+local m = {version = "0.4-score-cards"}
 
 local duration_ms = 6000
 
@@ -96,6 +96,26 @@ local function enqueue(category)
     end
 end
 
+local function break_category(kind, score)
+    if kind == "halftime" then
+        local diff = score.home - score.away
+        if math.abs(diff) >= 3 then return "halftime_big_lead" end
+        if diff > 0 then return "halftime_home_lead" end
+        if diff < 0 then return "halftime_away_lead" end
+        return "halftime_level"
+    end
+
+    if score.period == 5 and score.pk_home ~= score.pk_away then
+        return score.pk_home > score.pk_away
+            and "fulltime_home_win" or "fulltime_away_win"
+    end
+
+    local diff = score.home - score.away
+    if diff == 0 then return "fulltime_draw" end
+    if math.abs(diff) >= 3 then return "fulltime_big_win" end
+    return diff > 0 and "fulltime_home_win" or "fulltime_away_win"
+end
+
 local function current_stats()
     if not match or not match.stats then return nil end
     local s = match.stats()
@@ -124,7 +144,7 @@ local function process_flow(s, tick)
         flow_pending = nil
     elseif tick - p.at >= 2000 then
         if p.kind == "halftime" then half_seen = true else final_seen = true end
-        enqueue(p.kind)
+        enqueue(break_category(p.kind, p.score))
         flow_pending = nil
     end
 end
