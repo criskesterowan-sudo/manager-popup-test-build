@@ -1,4 +1,4 @@
-local m = {version = "0.4-score-cards"}
+local m = {version = "0.5-fulltime-period"}
 
 local duration_ms = 6000
 
@@ -174,8 +174,9 @@ function m.make_key(ctx, filename)
         kind = "halftime"
     elseif path == "common\\script\\flow\\match\\matchstatsresult.json"
         and second_seen and not final_seen and s.minute >= 89 then
-        local completed_period = s.period == 2 or (s.period == 4 and s.minute >= 119) or s.period == 5
-        local drawn_before_extra = s.period == 2 and s.home == s.away
+        local regular_time = s.period == 2 or (s.period == 3 and s.minute < 105)
+        local completed_period = regular_time or (s.period == 4 and s.minute >= 119) or s.period == 5
+        local drawn_before_extra = regular_time and s.home == s.away
         local drawn_before_penalties = s.period == 4 and s.home == s.away
         if completed_period and drawn_before_extra and
             (tonumber(ctx.extra_time) ~= 0 or tonumber(ctx.penalties) ~= 0) then
@@ -184,6 +185,8 @@ function m.make_key(ctx, filename)
             say("fulltime skipped: match may continue to penalties")
         elseif completed_period then
             kind = "fulltime"
+        else
+            say("fulltime flow ignored: period=" .. s.period .. " minute=" .. s.minute)
         end
     end
     if kind then

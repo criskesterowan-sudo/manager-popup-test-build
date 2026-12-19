@@ -22,5 +22,8 @@ Full-time: home win, away win, draw, or a win by three or more goals.
 Penalty shootouts use the penalty winner and do not treat the shootout
 score as a large goal margin.
 
+This update also recognizes the post-match period used by the game when
+the full-time result screen appears.
+
 Goal and late-goal cards are not triggered. A random card is selected
 within the matching situation.
